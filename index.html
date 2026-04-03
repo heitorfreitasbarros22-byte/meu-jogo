@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+<meta charset="UTF-8">
+<title>Heitor Lindo Game</title>
+<style>
+  body {
+    margin: 0;
+    font-family: Arial;
+    background: #111;
+    color: white;
+    text-align: center;
+  }
+
+  #menu {
+    margin-top: 100px;
+  }
+
+  button {
+    padding: 20px 40px;
+    font-size: 20px;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    background: pink;
+  }
+
+  #game {
+    display: none;
+  }
+
+  #score {
+    font-size: 24px;
+    margin: 10px;
+  }
+
+  .heart {
+    position: absolute;
+    font-size: 30px;
+    cursor: pointer;
+    user-select: none;
+  }
+</style>
+</head>
+<body>
+
+<div id="menu">
+  <button onclick="startGame()">Heitor lindo 💖</button>
+</div>
+
+<div id="game">
+  <div id="score">Moedas: 0</div>
+</div>
+
+<script>
+let coins = 0;
+let gameInterval;
+
+function startGame() {
+  document.getElementById("menu").style.display = "none";
+  document.getElementById("game").style.display = "block";
+
+  gameInterval = setInterval(spawnHeart, 700);
+}
+
+function spawnHeart() {
+  const heart = document.createElement("div");
+  heart.classList.add("heart");
+  heart.innerHTML = "❤️";
+
+  heart.style.left = Math.random() * window.innerWidth + "px";
+  heart.style.top = Math.random() * window.innerHeight + "px";
+
+  heart.onclick = () => {
+    coins++;
+    document.getElementById("score").innerText = "Moedas: " + coins;
+    heart.remove();
+  };
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => {
+    heart.remove();
+  }, 2000);
+}
+</script>
+
+</body>
+</html>
